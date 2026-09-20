@@ -1,5 +1,5 @@
 import { LucideIcon,
-  BarChart3, Bell, BookOpen, Bot, BriefcaseBusiness, Bus,
+  BarChart3, BadgeDollarSign, Bell, BookOpen, Bot, BriefcaseBusiness, Bus,
   CalendarCheck, ClipboardCheck, FileCheck2, GraduationCap,
   LayoutDashboard, Library, MessageCircle, Route, Settings,
   ShieldCheck, Users, Wallet, Workflow, Building2,
@@ -326,9 +326,9 @@ const MENUS: Record<string, { title: string; sections: NavigationSection[] }> = 
         ],
       },
       {
-        title: "Setup",
+        title: "Fee Setup",
         items: [
-          { path: "/setup",          label: "Fee Configuration",   icon: Settings },
+          { path: "/fee-config",     label: "Fee Types & Structure", icon: BadgeDollarSign },
         ],
       },
     ],

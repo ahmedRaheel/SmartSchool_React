@@ -16,7 +16,8 @@ import { ParentPortalPage }    from "../../features/dashboard/pages/ParentPortal
 // Core modules
 import { StudentsPage }        from "../../features/students/pages/StudentsPage";
 import { StudentPortalPage }   from "../../features/students/pages/StudentPortalPage";
-import { FinancePage }         from "../../features/finance/pages/FinancePage";
+import { FinancePage }             from "../../features/finance/pages/FinancePage";
+import { AccountantFeeConfigPage } from "../../features/finance/pages/AccountantFeeConfigPage";
 import { AttendancePage }      from "../../features/attendance/pages/AttendancePage";
 import { TransportPage }       from "../../features/transport/pages/TransportPage";
 import { DriverPortalPage }    from "../../features/transport/pages/DriverPortalPage";
@@ -234,6 +235,15 @@ export const router = createBrowserRouter([
       {
         path: "ai-config",
         element: <RoleGuard requireAny={["ai.knowledge.manage","ai.models.configure"]}><AiConfigPage /></RoleGuard>,
+      },
+      // ── Accountant: Fee type & structure management ───────────────────────
+      {
+        path: "fee-config",
+        element: (
+          <RoleGuard require="finance.fees.manage">
+            <AccountantFeeConfigPage />
+          </RoleGuard>
+        ),
       },
       { path: "setup-finance", element: <RoleGuard require="finance.fees.manage"><SettingsPage /></RoleGuard> },
       { path: "setup-hr",      element: <RoleGuard require="hr.create"><HrPage /></RoleGuard> },
