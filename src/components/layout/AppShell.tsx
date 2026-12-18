@@ -59,7 +59,7 @@ export function AppShell() {
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === "k") { e.preventDefault(); setSearch(s => !s); }
-      if (e.key === "Escape") { setSearch(false); setProfile(false); setNotif(false); }
+      if (e.key === "Escape") { setSearch(false); setProfile(false); setNotif(false); setSidebar(false); }
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
@@ -179,7 +179,7 @@ export function AppShell() {
         {/* ── Topbar ── */}
         <header className="topbar">
           <div className="tb-left">
-            <button className="mobile-menu icon-button" onClick={() => setSidebar(o => !o)} aria-label="Toggle navigation">
+            <button className="mobile-menu icon-button" onClick={() => setSidebar(o => !o)} aria-label="Toggle navigation" aria-expanded={sidebarOpen} aria-controls="main-sidebar">
               <Menu size={18}/>
             </button>
             <button className="global-search" onClick={() => setSearch(true)} aria-label="Open search">

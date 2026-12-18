@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth";
+import { BrainCircuit, LayoutDashboard, ShieldCheck, Bot } from "lucide-react";
+import { Brand } from "../../../components/layout/Brand";
 import { env } from "../../../config/env";
 
 const DEMO_ROLES = [
@@ -18,17 +20,10 @@ const DEMO_ROLES = [
 ];
 
 const FEATURES = [
-  { icon: "🧠", title: "AI Predictions", desc: "Dropout risk, grade forecasts, fee default alerts" },
-  { icon: "📊", title: "Role Dashboards", desc: "9 actor types, each with personalised live data" },
-  { icon: "🔒", title: "Multi-tenant SaaS", desc: "Isolated data per school, enterprise-grade security" },
-  { icon: "🤖", title: "AI Tutor & RAG", desc: "LLM-powered tutoring and school knowledge chatbots" },
-];
-
-const STATS = [
-  { value: "2,840+", label: "Students" },
-  { value: "128",    label: "Staff" },
-  { value: "99.9%",  label: "Uptime" },
-  { value: "9",      label: "Actor roles" },
+  { icon: BrainCircuit, title: "AI Predictions", desc: "Dropout risk, grade forecasts, fee default alerts" },
+  { icon: LayoutDashboard, title: "Role Dashboards", desc: "Role-specific dashboards and school operations" },
+  { icon: ShieldCheck, title: "Multi-tenant SaaS", desc: "Isolated data per school, enterprise-grade security" },
+  { icon: Bot, title: "AI Tutor & RAG", desc: "LLM-powered tutoring and school knowledge chatbots" },
 ];
 
 export function LoginPage() {
@@ -72,27 +67,17 @@ export function LoginPage() {
 
       {/* ── LEFT PANEL ─────────────────────────────────────────────── */}
       <div className="login-left">
-        {/* Decorative blobs */}
-        <div className="login-blob" style={{ top:-120, right:-120, width:400, height:400, background:"rgba(99,102,241,0.14)" }}/>
-        <div className="login-blob" style={{ bottom:-80, left:-80, width:300, height:300, background:"rgba(59,130,246,0.10)" }}/>
-        <div className="login-blob" style={{ top:"40%", left:"60%", width:200, height:200, background:"rgba(139,92,246,0.09)" }}/>
-
-        <div style={{ position:"relative", zIndex:1 }}>
+        <div>
           <div className="login-brand">
-            <div className="login-brand-mark">🎓</div>
-            <div>
-              <div className="login-brand-name">Smart<span style={{ color:"#38BDF8" }}>School</span></div>
-              <div className="login-brand-sub">AI-Powered School ERP</div>
-            </div>
+            <Brand />
           </div>
 
           <div className="login-hero">
             <div className="login-tag">
-              <span>✨</span>
-              <span>Powered by Ollama · RAG · ML Predictions</span>
+              School management & AI-assisted learning
             </div>
             <h1 className="login-h1">
-              One premium workspace<br/>
+              One connected workspace<br/>
               <span className="login-h1-accent">for your entire school.</span>
             </h1>
             <p className="login-sub">
@@ -102,7 +87,7 @@ export function LoginPage() {
             <div className="login-features">
               {FEATURES.map(f => (
                 <div key={f.title} className="login-feature">
-                  <span style={{ fontSize:20, flexShrink:0, marginTop:1 }}>{f.icon}</span>
+                  <span className="login-feature-icon"><f.icon size={20} /></span>
                   <div>
                     <div className="login-feature-title">{f.title}</div>
                     <div className="login-feature-desc">{f.desc}</div>
@@ -113,19 +98,12 @@ export function LoginPage() {
           </div>
         </div>
 
-        <div className="login-stats">
-          {STATS.map((s, i) => (
-            <div key={s.label} className="login-stat" style={{ borderRight: i < STATS.length-1 ? "1px solid rgba(255,255,255,.07)" : "none" }}>
-              <div className="login-stat-val">{s.value}</div>
-              <div className="login-stat-lbl">{s.label}</div>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* ── RIGHT PANEL ────────────────────────────────────────────── */}
       <div className="login-right">
         <div className="login-form-wrap">
+          <div className="login-mobile-brand"><Brand /></div>
 
           {/* Session banners */}
           {reason === "expired" && (
@@ -163,7 +141,7 @@ export function LoginPage() {
                         type="button"
                         onClick={() => pickRole(r)}
                         className={`demo-role-btn ${active ? "active" : ""}`}
-                        style={active ? { borderColor: r.color } : undefined}
+                        aria-pressed={active}
                       >
                         <span>{r.icon}</span>
                         <b>{r.label}</b>
@@ -225,7 +203,7 @@ export function LoginPage() {
           )}
 
           <p className="login-footer">
-            &copy; {new Date().getFullYear()} SmartSchool · Enterprise School ERP
+            &copy; {new Date().getFullYear()} Fervidex System · SmartSchool
           </p>
         </div>
       </div>
