@@ -1,6 +1,7 @@
-import { Bot, X } from "lucide-react";
+import { X } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { useAuth } from "../../features/auth/auth";
+import { Brand } from "./Brand";
 import { navigationForRoles } from "./navigation";
 
 interface SidebarProps {
@@ -25,19 +26,15 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         />
       )}
 
-      <aside className={`sidebar ${open ? "open" : ""}`}>
+      <aside id="main-sidebar" className={`sidebar ${open ? "open" : ""}`}>
         {/* Brand */}
         <header className="sidebar-head">
-          <div className="brand">
-            <span className="brand-mark"><Bot size={18} /></span>
-            <span>Smart<b>School</b></span>
-          </div>
+          <Brand />
           <button
             className="sidebar-close icon-button"
             type="button"
             aria-label="Close navigation"
             onClick={onClose}
-            style={{ border: 0, background: "transparent", color: "rgba(255,255,255,.55)" }}
           >
             <X size={18} />
           </button>
@@ -78,7 +75,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
 
         {/* Footer */}
         <footer className="sb-footer">
-          <div className="sb-status"><i />System online · SmartSchool v10</div>
+          <div className="sb-status"><i />SmartSchool v10</div>
         </footer>
       </aside>
     </>

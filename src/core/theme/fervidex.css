@@ -1,0 +1,278 @@
+/*
+ * Fervidex product design system — SmartSchool adapter.
+ * Loaded last: shared brand tokens and component treatments, without
+ * altering school-specific layouts, status semantics or interaction logic.
+ */
+:root {
+  --fervidex-red: #df3042;
+  --fervidex-red-hover: #c3283a;
+  --accent: #df3042;
+  --accent-2: #c3283a;
+  --accent-soft: #fff0f1;
+  --indigo: var(--accent);
+  --indigo-2: var(--accent-2);
+  --indigo-soft: var(--accent-soft);
+  --brand: var(--accent);
+  --brand-strong: var(--accent-2);
+  --brand-ink: var(--accent-2);
+  --primary: var(--accent);
+  --soft: var(--accent-soft);
+  --border: var(--line);
+  --navy: #192133;
+  --navy-2: #283145;
+  --bg: #f6f7fa;
+  --surface: #fff;
+  --surface-2: #f8f9fb;
+  --surface-3: #eef0f5;
+  --text: #192133;
+  --text-2: #414b5f;
+  --muted: #70798b;
+  --muted-2: #8790a0;
+  --line: #e5e8ef;
+  --line-2: #d2d8e2;
+  --shadow: 0 2px 4px #25344f04;
+  --r-lg: 13px;
+  --r-xl: 16px;
+  --sidebar-w: 235px;
+  --topbar-h: 69px;
+  --bs-body-font-family: "Inter Variable", system-ui, sans-serif;
+  --bs-primary: #df3042;
+  --bs-primary-rgb: 223, 48, 66;
+  --bs-link-color: var(--accent);
+  --bs-link-hover-color: var(--accent-2);
+  font-family: var(--bs-body-font-family);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent: #ff8996;
+  --accent-2: #ffacb5;
+  --accent-soft: #43232e;
+  --indigo: var(--accent);
+  --indigo-2: var(--accent-2);
+  --indigo-soft: var(--accent-soft);
+  --muted-2: #9ca3af;
+}
+
+html, body, #root {
+  background: var(--bg);
+  color: var(--text);
+}
+body, button, input, select, textarea {
+  font-family: var(--bs-body-font-family);
+}
+#root:empty::before {
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--bs-body-font-family);
+}
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Product lockup and workspace navigation */
+.fervidex-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  color: var(--text);
+  white-space: nowrap;
+}
+.fervidex-lockup svg { flex-shrink: 0; }
+.fervidex-wordmark { font-size: 14px; font-weight: 750; letter-spacing: -.5px; }
+.fervidex-wordmark span { color: var(--accent); font-weight: 650; }
+.sidebar { background: var(--surface); border-right: 1px solid var(--line); }
+.sidebar-head { padding-inline: 15px; border-bottom: 1px solid var(--line); }
+.sidebar-close { color: var(--muted); margin-left: auto; }
+.school-chip { border-color: var(--line); padding: 14px 15px; }
+.school-chip > span { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.school-chip > div { min-width: 0; }
+.school-chip b { color: var(--text); font-size: 12px; }
+.school-chip small { color: var(--muted); font-size: 11px; }
+.sidebar .nav { display: block; padding: 11px; }
+.sidebar .nav-label { color: var(--muted); font-size: 10px; letter-spacing: .65px; }
+.sidebar .nav a { color: var(--text-2); font-size: 12px; border-radius: 7px; padding: 9px 10px; }
+.sidebar .nav a:hover { background: var(--surface-2); color: var(--text); }
+.sidebar .nav a.active { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+.sidebar .nav a.active::before { display: none; }
+.sb-footer { border-color: var(--line); }
+.sb-status { color: var(--muted); }
+.sb-status i { box-shadow: none; }
+.topbar { box-shadow: none; }
+.topbar-search input, .global-search { background: var(--surface-2); }
+.topbar-search input:focus, .global-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Operational pages and reusable controls */
+.page-head h1 { font-size: 27px; letter-spacing: -.8px; font-weight: 700; }
+.page-head p { color: var(--muted); }
+.surface, .card, .stat-card, .premium-grid-shell, .organization-card,
+.workflow-card, .profile-info-grid article { border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.surface-head h3 { font-size: 14px; font-weight: 650; }
+.stat-label { color: var(--muted); font-size: 12px; font-weight: 550; }
+.stat-value { font-size: 27px; font-weight: 700; letter-spacing: -.7px; }
+.stat-icon { border-radius: 9px; }
+.premium-grid thead th, .data-table thead th, .table-wrap table thead th {
+  font-weight: 650;
+  letter-spacing: .3px;
+}
+.button.primary, .btn-primary, .btn.primary, .login-submit-btn {
+  color: #fff;
+  background: var(--fervidex-red);
+  border-color: var(--fervidex-red);
+  box-shadow: none;
+}
+.button.primary:hover:not(:disabled), .btn-primary:hover:not(:disabled),
+.btn.primary:hover:not(:disabled), .login-submit-btn:hover:not(:disabled) {
+  background: var(--fervidex-red-hover);
+  border-color: var(--fervidex-red-hover);
+  box-shadow: none;
+  transform: none;
+}
+.btn-primary {
+  --bs-btn-bg: var(--fervidex-red);
+  --bs-btn-border-color: var(--fervidex-red);
+  --bs-btn-hover-bg: var(--fervidex-red-hover);
+  --bs-btn-hover-border-color: var(--fervidex-red-hover);
+  --bs-btn-active-bg: var(--fervidex-red-hover);
+  --bs-btn-active-border-color: var(--fervidex-red-hover);
+}
+.section-tabs button.active, .section-tabs.underline button.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.setup-group .surface-head { border-color: var(--line); }
+.setup-nav-card { background: var(--surface); color: var(--text); border-color: var(--line); }
+.setup-nav-card:hover { border-color: var(--accent); }
+.setup-nav-card small { color: var(--muted); }
+.setup-nav-icon { background: var(--accent-soft); color: var(--accent); }
+.wizard-progress { background: var(--surface-2); border-color: var(--line); }
+.wizard-step { color: var(--muted); }
+.wizard-step.active { color: var(--accent); }
+.wizard-step.active span { background: var(--fervidex-red); color: #fff; }
+.wizard-stepper-item.active { background: var(--accent-soft); }
+.wizard-stepper-item.active .wizard-stepper-label { color: var(--accent); }
+
+/* Authentication: calm two-panel storefront with a consistent product mark. */
+.login-wrap { background: var(--bg); min-height: 100dvh; }
+.login-left {
+  flex: 0 0 49%;
+  background: var(--bg);
+  color: var(--text);
+  padding: clamp(36px, 5vw, 76px);
+  border-right: 1px solid var(--line);
+  justify-content: center;
+}
+.login-brand { margin-bottom: 52px; }
+.login-brand .fervidex-lockup svg { width: 38px; height: 38px; }
+.login-brand .fervidex-wordmark { font-size: 19px; }
+.login-tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 0;
+  font-size: 11px;
+  font-weight: 650;
+}
+.login-h1 {
+  color: var(--text);
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.12;
+  font-weight: 730;
+  letter-spacing: -1.7px;
+}
+.login-h1-accent { color: var(--accent); background: none; -webkit-text-fill-color: currentColor; }
+.login-sub { color: var(--muted); font-size: 14px; }
+.login-features { gap: 10px; }
+.login-feature {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 14px;
+  backdrop-filter: none;
+}
+.login-feature-icon { display: grid; place-items: center; color: var(--accent); flex-shrink: 0; }
+.login-feature-title { color: var(--text); font-size: 12px; font-weight: 650; }
+.login-feature-desc { color: var(--muted); font-size: 11px; }
+.login-right { background: var(--surface); padding: 32px clamp(20px, 4vw, 56px); }
+.login-form-wrap { max-width: 465px; }
+.login-form-title { font-weight: 700; }
+.login-form-sub { margin-bottom: 24px; }
+.login-mobile-brand { display: none; }
+.demo-role-btn { border-color: var(--line); background: var(--surface); min-height: 64px; }
+.demo-role-btn:hover, .demo-role-btn.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.demo-role-btn.active b { color: var(--accent); }
+.login-submit-btn { font-weight: 650; }
+
+@media (max-width: 768px) {
+  .login-left { display: none; }
+  .login-right { padding: 24px 20px; justify-content: flex-start; }
+  .login-mobile-brand { display: block; margin-bottom: 28px; }
+  .page-head h1 { font-size: 22px; }
+}
+@media (max-width: 390px) {
+  .demo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .nav a, .login-submit-btn, .stat-card { transition: none; }
+}
+
+/* Keep navigation controls inside their intended breakpoint. */
+.sidebar-head .sidebar-close, .topbar .mobile-menu { display: none; }
+button.primary, a.primary {
+  background: var(--fervidex-red);
+  border-color: var(--fervidex-red);
+  color: #fff;
+  box-shadow: none;
+}
+button.primary:hover:not(:disabled), a.primary:hover {
+  background: var(--fervidex-red-hover);
+  border-color: var(--fervidex-red-hover);
+  box-shadow: none;
+}
+.profile-trigger .avatar { background: var(--accent-soft); color: var(--accent); }
+@media (max-width: 900px) {
+  .sidebar-head .sidebar-close, .topbar .mobile-menu { display: grid; }
+  .sidebar-head .fervidex-wordmark { white-space: normal; line-height: 1.15; }
+  .sidebar-head .fervidex-wordmark span { display: block; }
+}
+@media (max-width: 640px) {
+  .topbar { padding-inline: 12px; gap: 8px; }
+  .tb-left, .top-actions { gap: 6px; }
+  .topbar .global-search { min-width: 36px; width: 36px; height: 38px; padding: 0; justify-content: center; flex: none; }
+  .topbar .global-search span, .topbar .global-search kbd, .topbar .profile-copy { display: none; }
+  .topbar .profile-trigger { padding: 3px; }
+  .top-actions { flex-shrink: 0; }
+}
+
+/* Bootstrap table cells must inherit the workspace surface in dark mode. */
+:root[data-theme="dark"] {
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+  --bs-border-color: var(--line);
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #ff8996;
+  --info: #93c5fd;
+}
+:root[data-theme="dark"] :is(.surface, .premium-grid-shell) table {
+  --bs-table-bg: var(--surface);
+  --bs-table-color: var(--text);
+  --bs-table-hover-bg: var(--surface-2);
+  --bs-table-hover-color: var(--text);
+  --bs-table-border-color: var(--line);
+}
+:root[data-theme="dark"] :is(.surface, .premium-grid-shell) table tbody td {
+  background-color: var(--surface);
+  color: var(--text-2);
+}
+:root[data-theme="dark"] :is(.surface, .premium-grid-shell) table tbody tr:hover td {
+  background-color: var(--surface-2);
+}

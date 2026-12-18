@@ -1,3 +1,4 @@
+import { Brand } from "../../../components/layout/Brand";
 import axios from "axios";
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -9,13 +10,7 @@ function AuthCard({ children }: { children: ReactNode }) {
   return (
     <div style={{ minHeight:"100vh", display:"grid", placeItems:"center", background:"var(--bg)", padding:24 }}>
       <div style={{ width:"min(460px,100%)", background:"var(--surface)", border:"1px solid var(--line)", borderRadius:"var(--r-xl)", padding:32, boxShadow:"var(--shadow-lg)" }}>
-        <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:28 }}>
-          <div style={{ width:42, height:42, borderRadius:"var(--r-lg)", background:"linear-gradient(135deg,var(--indigo),var(--purple))", display:"grid", placeItems:"center", color:"#fff", fontSize:20 }}>🎓</div>
-          <div>
-            <strong style={{ color:"var(--text)", fontSize:15, fontWeight:800 }}>SmartSchool</strong>
-            <div style={{ fontSize:11, color:"var(--muted)", marginTop:1 }}>Secure account recovery</div>
-          </div>
-        </div>
+        <div style={{ marginBottom:28 }}><Brand /></div>
         {children}
       </div>
     </div>
